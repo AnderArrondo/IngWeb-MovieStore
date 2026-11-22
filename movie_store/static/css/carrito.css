@@ -1,0 +1,55 @@
+/* CONTENEDOR PRINCIPAL */
+
+main {
+    display: grid;
+    align-content: start;
+    gap: 2.5rem;
+    padding: 2.5rem 1.3rem 1.5rem;
+}
+
+/* CABECERA */
+
+main header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.3rem 2rem;
+    border-radius: 0.5rem;
+}
+
+main header div {
+    display: grid;
+    gap: 0.75rem;
+}
+
+main header h2 {
+    margin: 0;
+    color: whitesmoke;
+    font-size: 26pt;
+    font-weight: 500;
+}
+
+main header p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background-color: whitesmoke;
+    color: #444;
+    border-radius: 0.5rem;
+}
+
+main header div p {
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: #ccc;
+    font-size: 1rem;
+}
+
+main header p i {
+    color: #e5a00d;
+}

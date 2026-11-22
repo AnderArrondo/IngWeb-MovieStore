@@ -63,6 +63,9 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+
+                # el carrito como contexto
+                'movie_store.context_processors.cantidad_carrito',
             ],
         },
     },

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/carrito.css' %}">
+{% endblock %}
+
+{% block main_content %}
+
+<header>
+    <div>
+        <h2>Carrito de compra</h2>
+        <p>El cine que has elegido, listo para acompañarte.</p>
+    </div>
+
+    <p>
+        <i class="fa-solid fa-bag-shopping"></i>
+        <strong>{{ cantidad_carrito }}</strong>
+        {% if cantidad_carrito == 1 %}película{% else %}películas{% endif %}
+    </p>
+</header>
+
+{% if carrito %}
+
+    <!-- Aquí irá el contenido del carrito -->
+
+{% else %}
+
+   <!-- Carrito vacío -->
+
+{% endif %}
+
+{% endblock %}

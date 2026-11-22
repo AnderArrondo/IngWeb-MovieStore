@@ -13,6 +13,24 @@ def home(request):
 
     return render(request, 'index.html', context)
 
+def carrito(request):
+    context = {
+
+    }
+    return render(request, "carrito.html", context)
+
+
+def get_peliculas(request):
+    peliculas = Pelicula.objects.all()
+    context={"peliculas":peliculas}
+    return render(request, 'peliculas.html',context)
+
+def detalle_pelicula(request, id_pelicula: int):
+    pelicula = Pelicula.objects.get(pk = id_pelicula)
+    context = {"pelicula" : pelicula}
+    return render(request, 'detalle_pelicula.html', context)
+
+
 def lista_generos(request):
     generos = Genero.objects.all()
     nombre_genero = request.GET.get("genero")
@@ -25,6 +43,7 @@ def lista_generos(request):
             context["genero_seleccionado"] = genero_seleccionado
             context["peliculas"] = genero_seleccionado.pelicula_set.all()
     return render(request, 'generos.html', context)
+
 
 def lista_directores(request):
     directores = Director.objects.all()
@@ -41,17 +60,3 @@ def director_detalle(request, id_director):
         "peliculas": peliculas
     }
     return render(request, 'director_detalles.html', context)
-
-
-
-
-def get_peliculas(request):
-    peliculas = Pelicula.objects.all()
-    context={"peliculas":peliculas}
-    return render(request, 'peliculas.html',context)
-
-
-def detalle_pelicula(request, id_pelicula: int):
-    pelicula = Pelicula.objects.get(pk = id_pelicula)
-    context = {"pelicula" : pelicula}
-    return render(request, 'detalle_pelicula.html', context)
