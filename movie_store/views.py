@@ -60,3 +60,6 @@ def director_detalle(request, id_director):
         "peliculas": peliculas
     }
     return render(request, 'director_detalles.html', context)
+
+def anadir(request):
+    return render(request,'anadir.html')
