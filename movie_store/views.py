@@ -1,7 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from .models import Pelicula, Director, Genero
-from django.http import HttpResponse, HttpResponseBadRequest
+from django.http import HttpResponse, HttpResponseBadRequest,JsonResponse
 
+import pycountry
+import json
 
 def home(request):
     latest = Pelicula.objects \
@@ -62,4 +64,40 @@ def director_detalle(request, id_director):
     return render(request, 'director_detalles.html', context)
 
 def anadir(request):
-    return render(request,'anadir.html')
+    paises = [pais.name for pais in pycountry.countries]
+    paises.sort()#ordenar
+
+    context={
+        "paises": paises,
+        "directores":Director.objects.all()
+    }
+    # print(paises)
+    # print(Director.objects.all())
+    return render(request,'anadir.html',context)
+
+
+def anadir_director(request):
+    if request.method == "POST":
+        datos=json.loads(request.body)
+        director = Director.objects.create(
+                nombre=datos.get("nombre"),
+                apellido=datos.get("apellido"),
+                nacimiento=datos.get("anno"),
+                pais=datos.get("pais"),
+            )
+        director.save()
+
+    return JsonResponse({"ok": True, "id": director.id})
+
+def anadir_pelicula(request):
+    if request.method == "POST":
+        datos=json.loads(request.body)
+        peli = Pelicula.objects.create(
+                nombre=datos.get("nombre"),
+                poster=datos.get("poster"),
+                anno=datos.get("anno"),
+            )
+        peli.save()
+
+    peli.director.add(datos.get("id_dir"))
+    return JsonResponse({"ok": True, "id": peli.id})

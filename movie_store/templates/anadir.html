@@ -27,18 +27,27 @@
 
 <div id="zona_PEL">
     <form action="" id="form_pel"> <!-- PELICULA -->
+        {% csrf_token %}
         <label for="nom_pel">Nombre de la Película:</label>
-        <input type="text" name="nom_pel" id="nom_pel">
+        <input type="text" name="nom_pel" id="nom_pel" required>
 
         <br><br>
         
         <label for="pos_pel">Url al Poster de la Película:</label>
-        <input type="text" name="pos_pel" id="pos_pel">
+        <input type="text" name="pos_pel" id="pos_pel" required>
         
         <br><br>
         
         <label for="anno_pel">Año de Publicación:</label>
-        <input type="number" name="anno_pel" id="anno_pel">
+        <input type="number" name="anno_pel" id="anno_pel" required>
+
+        <label for="dir_pel">Director:</label>
+        <select name="dir_pel" id="dir_pel" required>
+            {% for director in directores%}
+                <option value="{{ director.id }}"> {{ director.nombre }} {{ director.apellido }}</option>
+            {% endfor %}
+        </select>
+        <button id="bot_pel"> Añadir Película </button>
 
     </form>
 
@@ -48,29 +57,29 @@
 
 
     <form action="" id="form_dir"> <!-- DIRECTOR -->
+        {% csrf_token %}
         <label for="nom_dir">Nombre del Director:</label>
-        <input type="text" name="nom_dir" id="nom_dir">
+        <input type="text" name="nom_dir" id="nom_dir" required>
 
         <br><br>
 
-        <label for="ape1_dir">Primer Apellido del Director:</label>
-        <input type="text" name="ape1_dir" id="ape1_dir">    
+        <label for="ape_dir">Apellido del Director:</label>
+        <input type="text" name="ape_dir" id="ape_dir" required>    
         
         <br><br>
 
-        <label for="ape2_dir">Segundo Apellido del Director:</label>
-        <input type="text" name="ape2_dir" id="ape2_dir">
-
-        <br><br>
-
         <label for="anno_dir">Fecha de Nacimiento:</label>
-        <input type="date" name="anno_dir" id="anno_dir">
+        <input type="date" name="anno_dir" id="anno_dir" required>
 
         <br><br>
 
         <label for="pais_dir">País de Nacimiento del Director:</label>
-        <input type="text" name="pais_dir" id="pais_dir">
-
+        <select name="pais_dir" id="pais_dir" required>
+            {% for pais in paises %}
+                <option value="{{ pais }}"> {{pais}}</option>
+            {%endfor%}
+        </select>
+        <button id="bot_dir"> Añadir Director </button>
     </form>
 
 </div>
