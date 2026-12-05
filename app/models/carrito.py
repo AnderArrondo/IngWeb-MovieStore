@@ -8,6 +8,7 @@ class Movie(BaseModel):
     genre: List[str]
     year: Optional[int] = None
     rating: Optional[float] = None
+    poster: Optional[str] = None
 
 
 class Cart(BaseModel):
