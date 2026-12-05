@@ -122,6 +122,11 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
+# FastAPI cart service
+FASTAPI_BASE_URL = "http://127.0.0.1:8001"
+FASTAPI_TIMEOUT = 3.0
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
