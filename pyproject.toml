@@ -4,6 +4,8 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "django>=6.1.2",
+    "fastapi>=0.165.2",
     "pandas>=3.1.0",
     "pycountry>=26.2.16",
+    "uvicorn>=0.55.0",
 ]
