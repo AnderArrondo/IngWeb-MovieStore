@@ -12,6 +12,11 @@ __pycache__/
 # db.sqlite3
 *.log
 
+# FastAPI cart database
+cart.sqlite3
+cart.sqlite3-shm
+cart.sqlite3-wal
+
 
 #archivos auxiliares
 sql.py
