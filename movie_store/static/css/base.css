@@ -53,6 +53,21 @@ main {
     margin: 0 15vw;
 }
 
+button {
+    padding: 0.6rem 1.1rem;
+    background-color: #e5a00d;
+    color: #222;
+    border: none;
+    border-radius: 0.4rem;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #f0b52f;
+}
+
 footer {
     background-color: #333;
     color: white;

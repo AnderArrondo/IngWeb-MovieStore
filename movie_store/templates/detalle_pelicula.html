@@ -33,6 +33,10 @@
                     </td>
                 </tr>
             </table>
+            <form method="post" action="{% url 'anadir_al_carrito' pelicula.id %}">
+                {% csrf_token %}
+                <button type="submit">Añadir al carrito</button>
+            </form>
             <p><a href="{% url 'peliculas' %}">Volver a películas</a></p>
         </div>
     </section>
