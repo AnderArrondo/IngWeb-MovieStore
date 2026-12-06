@@ -53,6 +53,49 @@
         {% endfor %}
     </ul>
 
+    {% if recomendaciones %}
+        <section class="recomendaciones">
+            <h2>También te puede gustar</h2>
+            <ul class="lista_recomendaciones">
+                {% for pelicula in recomendaciones %}
+                    <li class="item_recomendacion">
+                        <a href="{% url 'detalle_pelicula' pelicula.id %}">
+                            <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.nombre }}">
+                            <h3>{{ pelicula.nombre }}</h3>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {{ carrito|json_script:"carrito-data" }}
+    <div class="acciones_carrito">
+        <button type="button" id="proceder-compra">Proceder a la compra</button>
+    </div>
+
+    <script>
+        const carrito = JSON.parse(document.getElementById("carrito-data").textContent);
+        const titulos = carrito.map(function (pelicula) {
+            return pelicula.title;
+        });
+        const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+        document.getElementById("proceder-compra").addEventListener("click", async function () {
+            try {
+                await fetch("{% url 'comprar' %}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": csrfToken
+                    }
+                });
+            } finally {
+                alert("Articulos comprados: " + titulos.join(", "));
+                window.location.href = "{% url 'home' %}";
+            }
+        });
+    </script>
+
 {% else %}
 
     <p>Tu carrito está vacío.</p>

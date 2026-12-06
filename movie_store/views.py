@@ -21,6 +21,7 @@ def carrito(request):
     user_id = cart_api.get_cart_user_id(request)
     error = None
     peliculas = []
+    recomendaciones = []
 
     try:
         cart = cart_api.get_cart(user_id)
@@ -28,8 +29,22 @@ def carrito(request):
     except cart_api.CartAPIError:
         error = "No se pudo cargar el carrito. Inténtalo de nuevo más tarde."
 
+    generos = set()
+    for pelicula in peliculas:
+        generos.update(pelicula.get("genre", []))
+
+    if generos:
+        ids_carrito = [pelicula["movie_id"] for pelicula in peliculas]
+        recomendaciones = list(
+            Pelicula.objects.filter(generos__genero__in=generos)
+            .exclude(id__in=ids_carrito)
+            .distinct()
+            .order_by("?")[:7]
+        )
+
     context = {
         "carrito": peliculas,
+        "recomendaciones": recomendaciones,
         "error": error,
     }
     return render(request, "carrito.html", context)
@@ -66,6 +81,16 @@ def quitar_del_carrito(request, id_pelicula):
             pass
 
     return redirect("carrito")
+
+
+def comprar(request):
+    if request.method == "POST":
+        try:
+            cart_api.clear_cart(cart_api.get_cart_user_id(request))
+        except cart_api.CartAPIError:
+            pass
+
+    return JsonResponse({"ok": True})
 
 
 def get_peliculas(request):

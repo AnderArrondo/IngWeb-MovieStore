@@ -1,16 +1,17 @@
 from fastapi import APIRouter, Query
 
+from app.db.cart_db import (
+    add_item,
+    clear_cart,
+    get_cart,
+    remove_item,
+    replace_cart,
+)
 from app.models.carrito import (
     Cart,
     CartUpdate,
     Movie,
     RecommendationResponse,
-)
-from app.services.carrito_service import (
-    add_item,
-    get_cart,
-    remove_item,
-    update_cart,
 )
 from app.services.reco_service import get_recommendations
 
@@ -28,7 +29,7 @@ def retrieve_cart(user_id: int):
 
 @router.put("/", response_model=Cart)
 def update_user_cart(user_id: int, cart_data: CartUpdate):
-    return update_cart(user_id=user_id, movies=cart_data.movies)
+    return replace_cart(user_id=user_id, movies=cart_data.movies)
 
 
 @router.post("/items/", response_model=Cart)
@@ -39,6 +40,11 @@ def add_cart_item(user_id: int, movie: Movie):
 @router.delete("/items/{movie_id}/", response_model=Cart)
 def delete_cart_item(user_id: int, movie_id: int):
     return remove_item(user_id=user_id, movie_id=movie_id)
+
+
+@router.delete("/", response_model=Cart)
+def clear_user_cart(user_id: int):
+    return clear_cart(user_id)
 
 
 @router.get("/recommendations", response_model=RecommendationResponse)

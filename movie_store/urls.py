@@ -8,6 +8,7 @@ urlpatterns = [
     path("carrito/", views.carrito, name="carrito"),
     path("carrito/anadir/<int:id_pelicula>/", views.anadir_al_carrito, name="anadir_al_carrito"),
     path("carrito/quitar/<int:id_pelicula>/", views.quitar_del_carrito, name="quitar_del_carrito"),
+    path("carrito/comprar/", views.comprar, name="comprar"),
 
     # pelis
     path('peliculas/', views.get_peliculas, name='peliculas'),

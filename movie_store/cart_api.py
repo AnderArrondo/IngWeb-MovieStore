@@ -58,3 +58,7 @@ def add_item(user_id, movie):
 
 def remove_item(user_id, movie_id):
     return _request("DELETE", f"/users/{user_id}/cart/items/{movie_id}/")
+
+
+def clear_cart(user_id):
+    return _request("DELETE", f"/users/{user_id}/cart/")

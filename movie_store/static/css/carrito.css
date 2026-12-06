@@ -112,3 +112,54 @@ main header p i {
 .info_carrito form {
     margin-top: 0.6rem;
 }
+
+.recomendaciones {
+    display: grid;
+    gap: 1rem;
+}
+
+.recomendaciones h2 {
+    margin: 0;
+    color: #222;
+    font-size: 1.8rem;
+}
+
+.lista_recomendaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item_recomendacion {
+    overflow: hidden;
+    background-color: #333;
+    border-radius: 0.5rem;
+}
+
+.item_recomendacion a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.item_recomendacion img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.item_recomendacion h3 {
+    margin: 0.6rem;
+    color: #e5a00d;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.acciones_carrito {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
