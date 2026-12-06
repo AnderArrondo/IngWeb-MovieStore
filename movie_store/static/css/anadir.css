@@ -1,9 +1,11 @@
 main header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 1.5rem;
-    padding: 1.3rem 2rem;
-    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 3rem !important; /* Fuerza el espacio debajo del primer bloque negro */
 }
 
 main header div {
@@ -13,4 +15,62 @@ main header div {
 
 .oculto {
     display: none;
+}
+
+#zona_PEL, #zona_DIR {
+    max-width: 650px;
+    margin: 3rem auto !important; /* Fuerza 3rem arriba y abajo, y centrado a los lados */
+    background-color: #2b2b2b;
+    padding: 2.5rem 3rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+#form_pel, #form_dir {
+    display: flex;
+    flex-direction: column;
+}
+
+#form_pel label, #form_dir label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.75rem;   /* Espacio amplio entre un campo y el siguiente */
+    margin-bottom: 0.6rem; /* Espacio entre el texto y su caja de entrada */
+    color: #f1f5f9;
+}
+
+#form_pel label:first-of-type, #form_dir label:first-of-type {
+    margin-top: 0;
+}
+
+#form_pel input, #form_pel select, #form_dir input, #form_dir select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #555555;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#form_pel input:focus, #form_pel select:focus, #form_dir input:focus, #form_dir select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: #474747;
+}
+
+#bot_pel, #bot_dir {
+    margin-top: 2.25rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
