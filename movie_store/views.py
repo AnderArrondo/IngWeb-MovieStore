@@ -1,9 +1,11 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from .models import Pelicula, Director, Genero
 from django.http import HttpResponse, HttpResponseBadRequest,JsonResponse
 
 import pycountry
 import json
+
+from . import cart_api
 
 def home(request):
     latest = Pelicula.objects \
@@ -16,10 +18,54 @@ def home(request):
     return render(request, 'index.html', context)
 
 def carrito(request):
-    context = {
+    user_id = cart_api.get_cart_user_id(request)
+    error = None
+    peliculas = []
 
+    try:
+        cart = cart_api.get_cart(user_id)
+        peliculas = cart.get("movies", [])
+    except cart_api.CartAPIError:
+        error = "No se pudo cargar el carrito. Inténtalo de nuevo más tarde."
+
+    context = {
+        "carrito": peliculas,
+        "error": error,
     }
     return render(request, "carrito.html", context)
+
+
+def anadir_al_carrito(request, id_pelicula):
+    if request.method == "POST":
+        pelicula = get_object_or_404(Pelicula, pk=id_pelicula)
+        movie = {
+            "movie_id": pelicula.id,
+            "title": pelicula.nombre,
+            "genre": list(pelicula.generos.values_list("genero", flat=True)),
+            "year": pelicula.anno,
+            "rating": None,
+            "poster": pelicula.poster,
+        }
+
+        try:
+            cart_api.add_item(cart_api.get_cart_user_id(request), movie)
+        except cart_api.CartAPIError:
+            pass
+
+    return redirect("carrito")
+
+
+def quitar_del_carrito(request, id_pelicula):
+    if request.method == "POST":
+        try:
+            cart_api.remove_item(
+                cart_api.get_cart_user_id(request),
+                id_pelicula,
+            )
+        except cart_api.CartAPIError:
+            pass
+
+    return redirect("carrito")
 
 
 def get_peliculas(request):

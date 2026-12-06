@@ -20,13 +20,42 @@
     </p>
 </header>
 
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
 {% if carrito %}
 
-    <!-- Aquí irá el contenido del carrito -->
+    <ul class="lista_carrito">
+        {% for pelicula in carrito %}
+            <li class="item_carrito">
+                {% if pelicula.poster %}
+                    <a href="{% url 'detalle_pelicula' pelicula.movie_id %}">
+                        <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.title }}">
+                    </a>
+                {% endif %}
+
+                <div class="info_carrito">
+                    <h3>
+                        <a href="{% url 'detalle_pelicula' pelicula.movie_id %}">
+                            {{ pelicula.title }}
+                        </a>
+                    </h3>
+                    <p>Año: {{ pelicula.year }}</p>
+                    <p>Géneros: {{ pelicula.genre|join:", " }}</p>
+
+                    <form method="post" action="{% url 'quitar_del_carrito' pelicula.movie_id %}">
+                        {% csrf_token %}
+                        <button type="submit">Quitar del carrito</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
 
 {% else %}
 
-   <!-- Carrito vacío -->
+    <p>Tu carrito está vacío.</p>
 
 {% endif %}
 
