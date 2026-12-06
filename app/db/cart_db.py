@@ -38,11 +38,11 @@ CREATE TABLE IF NOT EXISTS cart_items (
 """
 
 
-def _now() -> str:
+def now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _connect() -> sqlite3.Connection:
+def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH, timeout=5.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -52,8 +52,8 @@ def _connect() -> sqlite3.Connection:
 
 
 @contextmanager
-def _connection() -> Iterator[sqlite3.Connection]:
-    conn = _connect()
+def connection() -> Iterator[sqlite3.Connection]:
+    conn = connect()
     try:
         yield conn
         conn.commit()
@@ -66,7 +66,7 @@ def _connection() -> Iterator[sqlite3.Connection]:
 
 def init_db() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with _connection() as conn:
+    with connection() as conn:
         conn.executescript(_SCHEMA)
         columns = {
             row["name"]
@@ -76,7 +76,7 @@ def init_db() -> None:
             conn.execute("ALTER TABLE cart_items DROP COLUMN quantity")
 
 
-def _touch_cart(conn: sqlite3.Connection, user_id: int, now: str) -> None:
+def touch_cart(conn: sqlite3.Connection, user_id: int, now: str) -> None:
     conn.execute(
         """
         INSERT INTO carts (user_id, updated_at)
@@ -87,26 +87,26 @@ def _touch_cart(conn: sqlite3.Connection, user_id: int, now: str) -> None:
     )
 
 
-def _genre_json(movie: Movie) -> str:
+def genre_json(movie: Movie) -> str:
     return json.dumps(list(movie.genre), ensure_ascii=False)
 
 
-def _movie_poster(movie: Movie) -> str | None:
+def movie_poster(movie: Movie) -> str | None:
     return getattr(movie, "poster", None)
 
 
-def _movie_row(movie: Movie) -> tuple[object, ...]:
+def movie_row(movie: Movie) -> tuple[object, ...]:
     return (
         movie.movie_id,
         movie.title,
-        _genre_json(movie),
+        genre_json(movie),
         movie.year,
         movie.rating,
-        _movie_poster(movie),
+        movie_poster(movie),
     )
 
 
-def _row_to_movie(row: sqlite3.Row) -> Movie:
+def row_to_movie(row: sqlite3.Row) -> Movie:
     try:
         genre = json.loads(row["genre"]) if row["genre"] else []
     except (TypeError, json.JSONDecodeError):
@@ -123,7 +123,7 @@ def _row_to_movie(row: sqlite3.Row) -> Movie:
 
 
 def get_cart(user_id: int) -> Cart:
-    with _connection() as conn:
+    with connection() as conn:
         rows = conn.execute(
             """
             SELECT movie_id, title, genre, year, rating, poster
@@ -136,46 +136,15 @@ def get_cart(user_id: int) -> Cart:
 
     return Cart(
         user_id=user_id,
-        movies=[_row_to_movie(row) for row in rows],
+        movies=[row_to_movie(row) for row in rows],
     )
 
 
-def replace_cart(user_id: int, movies: list[Movie]) -> Cart:
-    now = _now()
-
-    with _connection() as conn:
-        _touch_cart(conn, user_id, now)
-        conn.execute(
-            "DELETE FROM cart_items WHERE user_id = ?",
-            (user_id,),
-        )
-
-        for movie in movies:
-            conn.execute(
-                """
-                INSERT INTO cart_items (
-                    user_id, movie_id, title, genre, year,
-                    rating, poster, added_at
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(user_id, movie_id) DO UPDATE SET
-                    title = excluded.title,
-                    genre = excluded.genre,
-                    year = excluded.year,
-                    rating = excluded.rating,
-                    poster = excluded.poster
-                """,
-                (user_id, *_movie_row(movie), now),
-            )
-
-    return get_cart(user_id)
-
-
 def add_item(user_id: int, movie: Movie) -> Cart:
-    now = _now()
+    timestamp = now()
 
-    with _connection() as conn:
-        _touch_cart(conn, user_id, now)
+    with connection() as conn:
+        touch_cart(conn, user_id, timestamp)
         conn.execute(
             """
             INSERT INTO cart_items (
@@ -185,17 +154,17 @@ def add_item(user_id: int, movie: Movie) -> Cart:
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(user_id, movie_id) DO NOTHING
             """,
-            (user_id, *_movie_row(movie), now),
+            (user_id, *movie_row(movie), timestamp),
         )
 
     return get_cart(user_id)
 
 
 def remove_item(user_id: int, movie_id: int) -> Cart:
-    now = _now()
+    timestamp = now()
 
-    with _connection() as conn:
-        _touch_cart(conn, user_id, now)
+    with connection() as conn:
+        touch_cart(conn, user_id, timestamp)
         conn.execute(
             "DELETE FROM cart_items WHERE user_id = ? AND movie_id = ?",
             (user_id, movie_id),
@@ -205,10 +174,10 @@ def remove_item(user_id: int, movie_id: int) -> Cart:
 
 
 def clear_cart(user_id: int) -> Cart:
-    now = _now()
+    timestamp = now()
 
-    with _connection() as conn:
-        _touch_cart(conn, user_id, now)
+    with connection() as conn:
+        touch_cart(conn, user_id, timestamp)
         conn.execute(
             "DELETE FROM cart_items WHERE user_id = ?",
             (user_id,),
@@ -218,7 +187,7 @@ def clear_cart(user_id: int) -> Cart:
 
 
 def get_cart_count(user_id: int) -> int:
-    with _connection() as conn:
+    with connection() as conn:
         row = conn.execute(
             "SELECT COUNT(*) AS total FROM cart_items WHERE user_id = ?",
             (user_id,),

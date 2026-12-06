@@ -4,8 +4,14 @@ from django.http import HttpResponse, HttpResponseBadRequest,JsonResponse
 
 import pycountry
 import json
+import random
 
 from . import cart_api
+
+
+def formatear_euros(centavos):
+    return f"{centavos / 100:.2f}".replace(".", ",") + " €"
+
 
 def home(request):
     latest = Pelicula.objects \
@@ -22,30 +28,33 @@ def carrito(request):
     error = None
     peliculas = []
     recomendaciones = []
+    total_centavos = 0
 
     try:
         cart = cart_api.get_cart(user_id)
         peliculas = cart.get("movies", [])
     except cart_api.CartAPIError:
-        error = "No se pudo cargar el carrito. Inténtalo de nuevo más tarde."
+        error = "No se pudo cargar el carrito. Int�ntalo de nuevo m�s tarde."
 
-    generos = set()
     for pelicula in peliculas:
-        generos.update(pelicula.get("genre", []))
+        precio_centavos = random.Random(pelicula["movie_id"]).randint(499, 2499)
+        pelicula["precio"] = precio_centavos / 100
+        pelicula["precio_texto"] = formatear_euros(precio_centavos)
+        total_centavos += precio_centavos
 
-    if generos:
-        ids_carrito = [pelicula["movie_id"] for pelicula in peliculas]
-        recomendaciones = list(
-            Pelicula.objects.filter(generos__genero__in=generos)
-            .exclude(id__in=ids_carrito)
-            .distinct()
-            .order_by("?")[:7]
-        )
+    if peliculas:
+        try:
+            response = cart_api.get_recommendations(user_id, limit=7)
+            recomendaciones = response.get("recommendations", [])
+        except cart_api.CartAPIError:
+            recomendaciones = []
 
     context = {
         "carrito": peliculas,
         "recomendaciones": recomendaciones,
         "error": error,
+        "total": total_centavos / 100,
+        "total_texto": formatear_euros(total_centavos),
     }
     return render(request, "carrito.html", context)
 

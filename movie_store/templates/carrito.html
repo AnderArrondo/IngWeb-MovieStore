@@ -43,6 +43,7 @@
                     </h3>
                     <p>Año: {{ pelicula.year }}</p>
                     <p>Géneros: {{ pelicula.genre|join:", " }}</p>
+                    <p>Precio: {{ pelicula.precio_texto }}</p>
 
                     <form method="post" action="{% url 'quitar_del_carrito' pelicula.movie_id %}">
                         {% csrf_token %}
@@ -53,15 +54,19 @@
         {% endfor %}
     </ul>
 
+    <div class="resumen_carrito">
+        <p>Total: <strong>{{ total_texto }}</strong></p>
+    </div>
+
     {% if recomendaciones %}
         <section class="recomendaciones">
             <h2>También te puede gustar</h2>
             <ul class="lista_recomendaciones">
                 {% for pelicula in recomendaciones %}
                     <li class="item_recomendacion">
-                        <a href="{% url 'detalle_pelicula' pelicula.id %}">
-                            <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.nombre }}">
-                            <h3>{{ pelicula.nombre }}</h3>
+                        <a href="{% url 'detalle_pelicula' pelicula.movie_id %}">
+                            <img src="{{ pelicula.poster }}" alt="P�ster de {{ pelicula.title }}">
+                            <h3>{{ pelicula.title }}</h3>
                         </a>
                     </li>
                 {% endfor %}
@@ -79,6 +84,10 @@
         const titulos = carrito.map(function (pelicula) {
             return pelicula.title;
         });
+        const total = carrito.reduce(function (suma, pelicula) {
+            return suma + pelicula.precio;
+        }, 0);
+        const totalTexto = total.toFixed(2).replace(".", ",") + " €";
         const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
 
         document.getElementById("proceder-compra").addEventListener("click", async function () {
@@ -90,7 +99,7 @@
                     }
                 });
             } finally {
-                alert("Articulos comprados: " + titulos.join(", "));
+                alert("Articulos comprados: " + titulos.join(", ") + "\nTotal: " + totalTexto);
                 window.location.href = "{% url 'home' %}";
             }
         });

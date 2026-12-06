@@ -16,10 +16,6 @@ class Cart(BaseModel):
     movies: List[Movie] = Field(default_factory=list)
 
 
-class CartUpdate(BaseModel):
-    movies: List[Movie]
-
-
 class RecommendationResponse(BaseModel):
     user_id: int
     recommendations: List[Movie]

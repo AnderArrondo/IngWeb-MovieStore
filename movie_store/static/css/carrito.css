@@ -113,6 +113,26 @@ main header p i {
     margin-top: 0.6rem;
 }
 
+.resumen_carrito {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: #333;
+    border-radius: 0.5rem;
+}
+
+.resumen_carrito p {
+    margin: 0;
+    color: #ddd;
+    font-size: 1.2rem;
+}
+
+.resumen_carrito strong {
+    color: #e5a00d;
+    font-size: 1.6rem;
+}
+
 .recomendaciones {
     display: grid;
     gap: 1rem;

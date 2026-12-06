@@ -21,7 +21,7 @@ def get_cart_user_id(request):
     return user_id
 
 
-def _request(method, path, data=None):
+def request(method, path, data=None):
     url = settings.FASTAPI_BASE_URL.rstrip("/") + path
 
     try:
@@ -49,16 +49,23 @@ def _request(method, path, data=None):
 
 
 def get_cart(user_id):
-    return _request("GET", f"/users/{user_id}/cart/")
+    return request("GET", f"/users/{user_id}/cart/")
 
 
 def add_item(user_id, movie):
-    return _request("POST", f"/users/{user_id}/cart/items/", movie)
+    return request("POST", f"/users/{user_id}/cart/items/", movie)
 
 
 def remove_item(user_id, movie_id):
-    return _request("DELETE", f"/users/{user_id}/cart/items/{movie_id}/")
+    return request("DELETE", f"/users/{user_id}/cart/items/{movie_id}/")
 
 
 def clear_cart(user_id):
-    return _request("DELETE", f"/users/{user_id}/cart/")
+    return request("DELETE", f"/users/{user_id}/cart/")
+
+
+def get_recommendations(user_id, limit=7):
+    return request(
+        "GET",
+        f"/users/{user_id}/cart/recommendations?limit={limit}",
+    )

@@ -5,11 +5,9 @@ from app.db.cart_db import (
     clear_cart,
     get_cart,
     remove_item,
-    replace_cart,
 )
 from app.models.carrito import (
     Cart,
-    CartUpdate,
     Movie,
     RecommendationResponse,
 )
@@ -25,11 +23,6 @@ router = APIRouter(
 @router.get("/", response_model=Cart)
 def retrieve_cart(user_id: int):
     return get_cart(user_id)
-
-
-@router.put("/", response_model=Cart)
-def update_user_cart(user_id: int, cart_data: CartUpdate):
-    return replace_cart(user_id=user_id, movies=cart_data.movies)
 
 
 @router.post("/items/", response_model=Cart)
