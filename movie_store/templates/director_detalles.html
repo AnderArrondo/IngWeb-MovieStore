@@ -29,7 +29,11 @@
 
                         <ul>
                             {% for pelicula in peliculas %}
-                                <li> {{pelicula.nombre}} ({{pelicula.anno}})</li>
+                                <li> 
+                                    <a href="{% url 'detalle_pelicula' pelicula.id %}">
+                                    {{pelicula.nombre}} ({{pelicula.anno}})
+                                    </a>
+                                </li>
                             {% endfor %}
                         </ul>
 
