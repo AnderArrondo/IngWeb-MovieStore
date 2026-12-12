@@ -40,7 +40,11 @@
                         <article class="director-card">
 
                             <a href="{% url 'director_detalles' director.id %}">
-                                <img src="{% static 'media/default-avatar.png' %}" alt="Foto de {{director.nombre}}">
+                                {% if director.foto %}
+                                    <img src="{% static director.foto %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
+                                {% else %}
+                                    <img src="{% static 'media/default-avatar.png' %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
+                                {% endif %}
                                 <h3> {{director.nombre}} {{director.apellido}}</h3>
                                 <p> {{director.pais}} </p>
                                 <p> {{director.nacimiento}} </p>

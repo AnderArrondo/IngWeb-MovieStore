@@ -13,7 +13,11 @@
         {% if director %}
 
             <div class="director-foto">
-                <img src="{% static 'media/default-avatar.png' %}" alt="Foto de {{director.nombre}}">
+                {% if director.foto %}
+                    <img src="{% static director.foto %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
+                {% else %}
+                    <img src="{% static 'media/default-avatar.png' %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
+                {% endif %}
             </div>
 
             <div class="director-info">

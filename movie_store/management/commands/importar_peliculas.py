@@ -64,7 +64,8 @@ class Command(BaseCommand):
                     nacimiento=date.fromisoformat(
                         fila["nacimiento"].strip()
                     ),
-                    pais=fila["pais"].strip()
+                    pais=fila["pais"].strip(),
+                    foto=fila.get("foto", "").strip()
                 )
 
                 nombre_completo = (
