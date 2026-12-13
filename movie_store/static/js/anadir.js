@@ -11,8 +11,13 @@ function comprobar_director(event){
     anno_dir=document.getElementById("anno_dir").value
     pais_dir=document.getElementById("pais_dir").value
 
+    if(parseInt(anno_dir.split("-")[0])<1700){//anno_dir es como 2005-03-04
+        alert("Año no valido para el director")
+        return
+    }
+
     if(nom_dir && ape_dir && anno_dir && pais_dir){
-        let csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value; //NO entiendo esto
+        let csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value; //esto dice alain que hay que poner
 
         fetch("/anadir/director/",{
             method:"POST",
@@ -50,6 +55,17 @@ function comprobar_pelicula(event){
     pos_pel=document.getElementById("pos_pel").value
     anno_pel=document.getElementById("anno_pel").value
     dir_pel=document.getElementById("dir_pel").value
+
+    if(parseInt(anno_pel)<1700){
+        alert("Año no valido para la película")
+        return
+    }
+    
+
+    if(!pos_pel.includes("https://")){
+        alert("El poster de la imagen tiene que ser un enlace")//Puede haber imagenes que no empiezen por https:// pero bueno, mejor esto que nada
+        return
+    }
 
     if(nom_pel && pos_pel && anno_pel && dir_pel){
         let csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value; 

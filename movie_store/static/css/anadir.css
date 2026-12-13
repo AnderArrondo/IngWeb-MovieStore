@@ -51,16 +51,18 @@ main header div {
     border: 1px solid #555555;
     border-radius: 0.5rem;
     background-color: white;
-    color: #ffffff;
+    /* color: #ffffff; con esto no se ve nada*/ 
     box-sizing: border-box;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-#form_pel input:focus, #form_pel select:focus, #form_dir input:focus, #form_dir select:focus {
+/* #form_pel input:focus, #form_pel select:focus, #form_dir input:focus, #form_dir select:focus {
     outline: none;
     border-color: #3b82f6;
     background-color: #474747;
-}
+
+    SI PONEMOS ESTO NO SE VE
+} */
 
 #bot_pel, #bot_dir {
     margin-top: 2.25rem;
