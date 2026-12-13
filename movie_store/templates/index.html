@@ -39,7 +39,7 @@
         {% for movie in latest_movies %}
             <article class="movie-card">
 		<a href={% url 'detalle_pelicula' movie.id%}>
-                <img src="{{ movie.poster }}" alt="Poster promocional de {{ movie.nombre }}">
+                <img src="{% static 'media/poster_default.svg' %}" data-poster="{{ movie.poster }}" alt="Poster promocional de {{ movie.nombre }}">
                 <h3>{{ movie.nombre }}</h3>
                 <p>{{ movie.anno }}</p>
 		</a>
@@ -47,5 +47,7 @@
         {% endfor %}
     </div>
 </section>
+
+<script src="{% static 'js/img_placeholder.js' %}"></script>
 
 {% endblock %}

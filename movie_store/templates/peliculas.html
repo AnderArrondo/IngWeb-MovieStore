@@ -11,7 +11,7 @@
         <div class="contenedor_pelicula">
             
             <a href="{% url 'detalle_pelicula' pelicula.id %}">
-            <img src="{{ pelicula.poster }}" alt="Póster {{ pelicula.nombre }}">
+            <img src="{% static 'media/poster_default.svg' %}" data-poster="{{ pelicula.poster }}" alt="Póster {{ pelicula.nombre }}">
 	    <p>{{ pelicula.nombre }}</p>
 	    </a>
 <!--
@@ -24,4 +24,6 @@
         </div>
         {% endfor %}
         </div>
+
+<script src="{% static 'js/img_placeholder.js' %}"></script>
 {% endblock %}
