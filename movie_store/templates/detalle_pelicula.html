@@ -20,7 +20,7 @@
                     <th scope="row">Dirección</th>
                     <td>
                         {% for director in pelicula.director.all %}
-                            {{ director }}
+                            <a href="{% url 'director_detalles' director.id %}">{{ director }}</a>
                         {% endfor %}
                     </td>
                 </tr>
@@ -28,7 +28,7 @@
                     <th scope="row">Géneros</th>
                     <td>
                         {% for genero in pelicula.generos.all %}
-                            {{ genero }} &nbsp;
+                            <a href="{% url 'generos' %}?genero={{ genero.genero|urlencode }}">{{ genero }}</a> &nbsp;
                         {% endfor %}
                     </td>
                 </tr>

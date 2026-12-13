@@ -48,6 +48,15 @@ header a {
     text-decoration: none;
 }
 
+main a {
+    color: inherit;
+    text-decoration: none;
+}
+
+main a:hover {
+    color: #e5a00d;
+}
+
 main {
     padding: 1.3rem;
     margin: 0 15vw;
