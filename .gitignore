@@ -20,3 +20,5 @@ cart.sqlite3-wal
 
 #archivos auxiliares
 sql.py
+
+*.pdf

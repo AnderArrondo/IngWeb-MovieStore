@@ -14,6 +14,16 @@ El proyecto "MovieStore" deberá implementar un sitio web en el que se muestre i
 ## Repo de Github
 URI: ![https://github.com/AnderArrondo/IngWeb-MovieStore](https://github.com/AnderArrondo/IngWeb-MovieStore)
 
+## Ejecución
+En terminales separadas:
+````[bash]
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
+
+````[bash]
+uv run manage.py runserver
+```
+
 ## Credenciales de admin
 Acceso de super usuario:
 
