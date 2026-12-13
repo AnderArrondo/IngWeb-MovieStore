@@ -11,23 +11,19 @@
     margin-top: 0;
 }
 
-.acceso label {
+.acceso label,
+.acceso .helptext {
     display: block;
-    margin-bottom: 0.4rem;
 }
 
 .acceso input {
     box-sizing: border-box;
     width: 100%;
+    margin-top: 0.4rem;
     padding: 0.7rem;
     border: 1px solid #555;
     border-radius: 0.5rem;
     font: inherit;
-}
-
-.acceso .helptext {
-    display: block;
-    margin-top: 0.5rem;
 }
 
 .acceso .errorlist {

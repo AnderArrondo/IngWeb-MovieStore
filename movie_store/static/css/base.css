@@ -20,14 +20,21 @@ header {
     padding: 1rem 2rem;
 }
 
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
 header h1 {
     margin: 0;
 }
 
 header ul {
-    display: grid;
-    grid-auto-flow: column;
-    gap: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -43,27 +50,9 @@ header li:hover {
     color: #e5a00d;
 }
 
-header a, header .cerrar_sesion {
+header a {
     color: inherit;
     text-decoration: none;
-}
-
-header .cerrar_sesion {
-    background: none;
-    padding: 0;
-}
-
-@media (max-width: 64rem) {
-    body > header {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-    }
-
-    body > header nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
 }
 
 main a {
@@ -93,6 +82,13 @@ button {
 
 button:hover {
     background-color: #f0b52f;
+}
+
+button.cerrar_sesion {
+    background: none;
+    color: inherit;
+    font: inherit;
+    padding: 0;
 }
 
 footer {
