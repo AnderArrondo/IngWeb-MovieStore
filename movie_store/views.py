@@ -1,12 +1,18 @@
-from django.shortcuts import get_object_or_404, render, redirect
-from .models import Pelicula, Director, Genero
-from django.http import HttpResponse, HttpResponseBadRequest,JsonResponse
-
-import pycountry
 import json
 import random
 
+import pycountry
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import override
+from django.views.decorators.http import require_POST
+
 from . import cart_api
+from .models import Carrito, Director, Genero, Pelicula
 
 
 def formatear_euros(centavos):
@@ -23,82 +29,94 @@ def home(request):
 
     return render(request, 'index.html', context)
 
+
+@override("es")
+def acceso(request):
+    registro = request.GET.get("registro") == "1"
+    siguiente = request.GET.get("next", "")
+    if not siguiente.startswith("/") or not url_has_allowed_host_and_scheme(
+        siguiente, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        siguiente = ""
+
+    if request.user.is_authenticated:
+        return redirect(siguiente or "home")
+
+    datos = request.POST if request.method == "POST" else None
+    if registro:
+        formulario = UserCreationForm(datos)
+    else:
+        formulario = AuthenticationForm(request, datos)
+
+    if request.method == "POST" and formulario.is_valid():
+        usuario = formulario.save() if registro else formulario.get_user()
+        login(request, usuario)
+        return redirect(siguiente or "home")
+
+    return render(request, "login.html", {
+        "formulario": formulario,
+        "registro": registro,
+        "siguiente": siguiente,
+    })
+
+
+@login_required
 def carrito(request):
-    user_id = cart_api.get_cart_user_id(request)
-    error = None
+    carrito_usuario, _ = Carrito.objects.get_or_create(usuario=request.user)
     peliculas = []
     recomendaciones = []
     total_centavos = 0
 
-    try:
-        cart = cart_api.get_cart(user_id)
-        peliculas = cart.get("movies", [])
-    except cart_api.CartAPIError:
-        error = "No se pudo cargar el carrito. Int�ntalo de nuevo m�s tarde."
-
-    for pelicula in peliculas:
-        precio_centavos = random.Random(pelicula["movie_id"]).randint(499, 2499)
-        pelicula["precio"] = precio_centavos / 100
-        pelicula["precio_texto"] = formatear_euros(precio_centavos)
+    for pelicula in carrito_usuario.peliculas.order_by("id").prefetch_related("generos"):
+        precio_centavos = random.Random(pelicula.pk).randint(499, 2499)
+        peliculas.append({
+            "movie_id": pelicula.pk,
+            "title": pelicula.nombre,
+            "genre": [genero.genero for genero in pelicula.generos.all()],
+            "year": pelicula.anno,
+            "poster": pelicula.poster,
+            "precio": precio_centavos / 100,
+            "precio_texto": formatear_euros(precio_centavos),
+        })
         total_centavos += precio_centavos
 
     if peliculas:
         try:
-            response = cart_api.get_recommendations(user_id, limit=7)
-            recomendaciones = response.get("recommendations", [])
+            recomendaciones = cart_api.get_recommendations(peliculas, limit=7)
         except cart_api.CartAPIError:
-            recomendaciones = []
+            pass
 
     context = {
         "carrito": peliculas,
         "recomendaciones": recomendaciones,
-        "error": error,
         "total": total_centavos / 100,
         "total_texto": formatear_euros(total_centavos),
     }
     return render(request, "carrito.html", context)
 
 
+@login_required(redirect_field_name=None)
+@require_POST
 def anadir_al_carrito(request, id_pelicula):
-    if request.method == "POST":
-        pelicula = get_object_or_404(Pelicula, pk=id_pelicula)
-        movie = {
-            "movie_id": pelicula.id,
-            "title": pelicula.nombre,
-            "genre": list(pelicula.generos.values_list("genero", flat=True)),
-            "year": pelicula.anno,
-            "rating": None,
-            "poster": pelicula.poster,
-        }
-
-        try:
-            cart_api.add_item(cart_api.get_cart_user_id(request), movie)
-        except cart_api.CartAPIError:
-            pass
-
+    pelicula = get_object_or_404(Pelicula, pk=id_pelicula)
+    carrito_usuario, _ = Carrito.objects.get_or_create(usuario=request.user)
+    carrito_usuario.peliculas.add(pelicula)
     return redirect("carrito")
 
 
+@login_required(redirect_field_name=None)
+@require_POST
 def quitar_del_carrito(request, id_pelicula):
-    if request.method == "POST":
-        try:
-            cart_api.remove_item(
-                cart_api.get_cart_user_id(request),
-                id_pelicula,
-            )
-        except cart_api.CartAPIError:
-            pass
-
+    carrito_usuario, _ = Carrito.objects.get_or_create(usuario=request.user)
+    carrito_usuario.peliculas.remove(id_pelicula)
     return redirect("carrito")
 
 
+@login_required(redirect_field_name=None)
+@require_POST
 def comprar(request):
-    if request.method == "POST":
-        try:
-            cart_api.clear_cart(cart_api.get_cart_user_id(request))
-        except cart_api.CartAPIError:
-            pass
-
+    carrito_usuario, _ = Carrito.objects.get_or_create(usuario=request.user)
+    carrito_usuario.peliculas.clear()
     return JsonResponse({"ok": True})
 
 

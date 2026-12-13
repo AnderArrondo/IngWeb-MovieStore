@@ -43,9 +43,27 @@ header li:hover {
     color: #e5a00d;
 }
 
-header a {
+header a, header .cerrar_sesion {
     color: inherit;
     text-decoration: none;
+}
+
+header .cerrar_sesion {
+    background: none;
+    padding: 0;
+}
+
+@media (max-width: 64rem) {
+    body > header {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    body > header nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
 }
 
 main a {

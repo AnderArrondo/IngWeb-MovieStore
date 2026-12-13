@@ -1,0 +1,39 @@
+.acceso {
+    max-width: 28rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    background-color: #2b2b2b;
+    color: #f1f5f9;
+}
+
+.acceso h2 {
+    margin-top: 0;
+}
+
+.acceso label {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.acceso input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #555;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+.acceso .helptext {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.acceso .errorlist {
+    color: #ffbaba;
+}
+
+.acceso a {
+    text-decoration: underline;
+}

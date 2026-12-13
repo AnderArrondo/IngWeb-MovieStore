@@ -36,6 +36,16 @@
                 <li><a href="{% url 'directores' %}">Directores</a></li>
                 <li><a href="{% url 'anadir' %}">¿Falta Algo?</a></li>
                 <li>
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="cerrar_sesion">Cerrar sesión</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Login</a>
+                    {% endif %}
+                </li>
+                <li>
                     <a href="{% url 'carrito' %}" aria-label="Carrito de compra">
                         <i class="fa-solid fa-cart-shopping"></i> <!-- icono de carrito-->
                         Carrito

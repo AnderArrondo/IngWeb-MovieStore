@@ -122,7 +122,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
-# FastAPI cart service
+# FastAPI recommendations
 FASTAPI_BASE_URL = "http://127.0.0.1:8001"
 FASTAPI_TIMEOUT = 3.0
 
@@ -135,3 +135,8 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+
+# Autenticación
+AUTH_USER_MODEL = "auth.User"
+LOGIN_URL = "login"

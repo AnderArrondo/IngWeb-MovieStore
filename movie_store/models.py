@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -31,3 +32,10 @@ class Pelicula(models.Model):
 
     def __str__(self):
         return f"{self.nombre} ({self.anno})"
+
+
+class Carrito(models.Model):
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, primary_key=True
+    )
+    peliculas = models.ManyToManyField(Pelicula, blank=True)

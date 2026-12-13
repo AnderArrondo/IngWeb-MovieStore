@@ -1,10 +1,12 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.controllers.controller import router as cart_router
 from app.db.cart_db import init_db
+from app.models.carrito import Movie
+from app.services.reco_service import get_recommendations
 
 
 @asynccontextmanager
@@ -28,6 +30,13 @@ app.add_middleware(
 )
 
 app.include_router(cart_router)
+
+
+@app.post("/recommendations", response_model=list[Movie])
+def recommend_movies(
+    movies: list[Movie], limit: int = Query(default=7, ge=1, le=20)
+):
+    return get_recommendations(cart_movies=movies, limit=limit)
 
 
 @app.get("/")

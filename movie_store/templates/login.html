@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block main_content %}
+    {% url 'login' as login_url %}
+    <section class="acceso">
+        {% if registro %}
+            <h2>Crear una cuenta</h2>
+        {% else %}
+            <h2>Iniciar sesión</h2>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ formulario.as_p }}
+            <button type="submit">{% if registro %}Registrarse{% else %}Iniciar sesión{% endif %}</button>
+        </form>
+
+        {% if registro %}
+            <p><a href="{{ login_url }}{% if siguiente %}?next={{ siguiente|urlencode:'' }}{% endif %}">Volver a iniciar sesión</a></p>
+        {% else %}
+            <p><a href="{{ login_url }}?registro=1{% if siguiente %}&amp;next={{ siguiente|urlencode:'' }}{% endif %}">Crear una cuenta</a></p>
+        {% endif %}
+    </section>
+{% endblock %}
