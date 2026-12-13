@@ -1,13 +1,24 @@
-
-main nav {
-  display: flex;
+main form {
+  display: block;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 15px;
+  align-items: center;
+  gap: 12px;
 }
 
-main nav a {
-  text-decoration: none;
+main form a {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+  padding: 6px 12px;
+  font-size: 1em;
+  border-radius: 6px;
+}
+
+main form a:hover {
+  background-color: #3182ce;
+  color: #ffffff;
+}
+
+main form label {
   color: #3182ce;
   padding: 6px 12px;
   background-color: #edf2f7;
@@ -15,20 +26,14 @@ main nav a {
   border-radius: 6px;
 }
 
-main nav a:first-of-type {
-  background-color: #FEE2E2;
-  color: #B91C1C;
+main form button[type="submit"] {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
-main nav a:hover {
-  background-color: #3182ce;
-  color: #ffffff;
-}
-
-main nav a.activo {
-  background-color: #3182ce;
-  color: #ffffff;
-  font-weight: bold;
+main form button:hover {
+  background-color: #2b6cb0;
 }
 
 main section {
@@ -39,8 +44,7 @@ main section {
   background-color: #f7fafc;
 }
 
-main section h2, 
-main h2 {
+main section h2, main h2 {
   margin-top: 0;
   color: #2d3748;
   font-size: 1.25em;

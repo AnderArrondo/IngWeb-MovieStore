@@ -7,6 +7,7 @@ class Director(models.Model):
     apellido = models.CharField(max_length=50)
     nacimiento = models.DateField(null=True, blank=True)
     pais = models.CharField(max_length=50)
+    foto = models.CharField(max_length=255, null=True, blank=True)
 
     def __str__(self):
         return f"{self.nombre} {self.apellido}"

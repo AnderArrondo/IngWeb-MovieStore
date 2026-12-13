@@ -1,67 +1,67 @@
-nombre,apellido,nacimiento,pais
-Roger,Allers,1949-06-29,Estados Unidos
-Wes,Anderson,1969-05-01,Estados Unidos
-Roberto,Benigni,1952-10-27,Italia
-Luc,Besson,1959-03-18,Francia
-Juan José,Campanella,1959-07-19,Argentina
-Park,Chan-wook,1963-08-23,Corea del Sur
-Charlie,Chaplin,1889-04-16,Reino Unido
-Damien,Chazelle,1985-01-19,Estados Unidos
-Francis Ford,Coppola,1939-04-07,Estados Unidos
-Alfonso,Cuarón,1961-11-28,México
-Michael,Curtiz,1886-12-24,Hungría
-Frank,Darabont,1959-01-28,Francia
-Jonathan,Demme,1944-02-22,Estados Unidos
-Pete,Docter,1968-10-09,Estados Unidos
-David,Fincher,1962-08-28,Estados Unidos
-Alex,Garland,1970-05-26,Reino Unido
-Dan,Gilroy,1959-06-24,Estados Unidos
-Michel,Gondry,1963-05-08,Francia
-Alfred,Hitchcock,1899-08-13,Reino Unido
-Peter,Jackson,1961-10-31,Nueva Zelanda
-Jean-Pierre,Jeunet,1953-09-03,Francia
-Spike,Jonze,1969-10-22,Estados Unidos
-Bong,Joon-ho,1969-09-14,Corea del Sur
-Tony,Kaye,1952-07-08,Reino Unido
-Irvin,Kershner,1923-04-29,Estados Unidos
-Stanley,Kubrick,1928-07-26,Estados Unidos
-Daniel,Kwan,1988-02-10,Estados Unidos
-John,Lasseter,1957-01-12,Estados Unidos
-Sergio,Leone,1929-01-03,Italia
-George,Lucas,1944-05-14,Estados Unidos
-Sidney,Lumet,1924-06-25,Estados Unidos
-Kátia,Lund,1966-03-13,Estados Unidos
-Richard,Marquand,1937-09-22,Reino Unido
-James,McTeigue,1967-12-29,Australia
-Fernando,Meirelles,1955-11-09,Brasil
-George,Miller,1945-03-03,Australia
-Rob,Minkoff,1962-08-11,Estados Unidos
-Hayao,Miyazaki,1941-01-05,Japón
-Adrian,Molina,1985-08-23,Estados Unidos
-Olivier,Nakache,1973-04-15,Francia
-Christopher,Nolan,1970-07-30,Reino Unido
-Bob,Persichetti,1973-01-17,Estados Unidos
-Bob,Peterson,1961-01-18,Estados Unidos
-Roman,Polanski,1933-08-18,Polonia
-Peter,Ramsey,1962-12-23,Estados Unidos
-Rodney,Rothman,1970-09-15,Estados Unidos
-Daniel,Scheinert,1987-06-07,Estados Unidos
-Martin,Scorsese,1942-11-17,Estados Unidos
-Ridley,Scott,1937-11-30,Reino Unido
-Makoto,Shinkai,1973-02-09,Japón
-Bryan,Singer,1965-09-17,Estados Unidos
-Zack,Snyder,1966-03-01,Estados Unidos
-Steven,Spielberg,1946-12-18,Estados Unidos
-Andrew,Stanton,1965-12-03,Estados Unidos
-Damián,Szifron,1975-07-09,Argentina
-Quentin,Tarantino,1963-03-27,Estados Unidos
-Éric,Toledano,1971-07-03,Francia
-Lee,Unkrich,1967-08-08,Estados Unidos
-Denis,Villeneuve,1967-10-03,Canadá
-Lana,Wachowski,1965-06-21,Estados Unidos
-Lilly,Wachowski,1967-12-29,Estados Unidos
-Peter,Weir,1944-08-21,Australia
-Orson,Welles,1915-05-06,Estados Unidos
-Nicolas,Winding Refn,1970-09-29,Dinamarca
-Robert,Zemeckis,1952-05-14,Estados Unidos
-Guillermo,del Toro,1964-10-09,México
+nombre,apellido,nacimiento,pais,foto
+Roger,Allers,1949-06-29,Estados Unidos,media/directores/Roger_Allers.jpg
+Wes,Anderson,1969-05-01,Estados Unidos,media/directores/Wes_Anderson.jpg
+Roberto,Benigni,1952-10-27,Italia,media/directores/Roberto_Benigni.jpg
+Luc,Besson,1959-03-18,Francia,media/directores/Luc_Besson.jpg
+Juan José,Campanella,1959-07-19,Argentina,media/directores/Juan_Jose_Campanella.jpg
+Park,Chan-wook,1963-08-23,Corea del Sur,media/directores/Park_Chan_Wook.jpg
+Charlie,Chaplin,1889-04-16,Reino Unido,media/directores/Charlie_Chaplin.jpg
+Damien,Chazelle,1985-01-19,Estados Unidos,media/directores/Damien_Chazelle.jpg
+Francis Ford,Coppola,1939-04-07,Estados Unidos,media/directores/Francis_Ford_Coppola.jpg
+Alfonso,Cuarón,1961-11-28,México,media/directores/Alfonso_Cuaron.jpg
+Michael,Curtiz,1886-12-24,Hungría,media/directores/Michael_Curtiz.jpg
+Frank,Darabont,1959-01-28,Francia,media/directores/Frank_Darabont.jpg
+Jonathan,Demme,1944-02-22,Estados Unidos,media/directores/Jonathan_Demme.jpg
+Pete,Docter,1968-10-09,Estados Unidos,media/directores/Pete_Docter.jpg
+David,Fincher,1962-08-28,Estados Unidos,media/directores/David_Fincher.jpg
+Alex,Garland,1970-05-26,Reino Unido,media/directores/Alex_Garland.jpg
+Dan,Gilroy,1959-06-24,Estados Unidos,media/directores/Dan_Gilroy.jpg
+Michel,Gondry,1963-05-08,Francia,media/directores/Michel_Gondry.jpg
+Alfred,Hitchcock,1899-08-13,Reino Unido,media/directores/Alfred_Hitchcock.jpg
+Peter,Jackson,1961-10-31,Nueva Zelanda,media/directores/Peter_Jackson.jpg
+Jean-Pierre,Jeunet,1953-09-03,Francia,media/directores/Jean_Pierre_Jeunet.jpg
+Spike,Jonze,1969-10-22,Estados Unidos,media/directores/Spike_Jonze.jpg
+Bong,Joon-ho,1969-09-14,Corea del Sur,media/directores/Bong_Joon_Ho.jpg
+Tony,Kaye,1952-07-08,Reino Unido,media/directores/Tony_Kaye.jpg
+Irvin,Kershner,1923-04-29,Estados Unidos,media/directores/Irvin_Kershner.jpg
+Stanley,Kubrick,1928-07-26,Estados Unidos,media/directores/Stanley_Kubrick.jpg
+Daniel,Kwan,1988-02-10,Estados Unidos,media/directores/Daniel_Kwan.jpg
+John,Lasseter,1957-01-12,Estados Unidos,media/directores/John_Lasseter.jpg
+Sergio,Leone,1929-01-03,Italia,media/directores/Sergio_Leone.jpg
+George,Lucas,1944-05-14,Estados Unidos,media/directores/George_Lucas.jpg
+Sidney,Lumet,1924-06-25,Estados Unidos,media/directores/Sidney_Lumet.jpg
+Kátia,Lund,1966-03-13,Estados Unidos,media/directores/Katia_Lund.jpg
+Richard,Marquand,1937-09-22,Reino Unido,media/directores/Richard_Marquand.jpg
+James,McTeigue,1967-12-29,Australia,media/directores/James_McTeigue.jpg
+Fernando,Meirelles,1955-11-09,Brasil,media/directores/Fernando_Meirelles.jpg
+George,Miller,1945-03-03,Australia,media/directores/George_Miller.jpg
+Rob,Minkoff,1962-08-11,Estados Unidos,media/directores/Rob_Minkoff.jpg
+Hayao,Miyazaki,1941-01-05,Japón,media/directores/Hayao_Miyazaki.jpg
+Adrian,Molina,1985-08-23,Estados Unidos,media/directores/Adrian_Molina.jpg
+Olivier,Nakache,1973-04-15,Francia,media/directores/Olivier_Nakache.jpg
+Christopher,Nolan,1970-07-30,Reino Unido,media/directores/Christopher_Nolan.jpg
+Bob,Persichetti,1973-01-17,Estados Unidos,media/directores/Bob_Persichetti.jpg
+Bob,Peterson,1961-01-18,Estados Unidos,media/directores/Bob_Peterson.jpg
+Roman,Polanski,1933-08-18,Polonia,media/directores/Roman_Polanski.jpg
+Peter,Ramsey,1962-12-23,Estados Unidos,media/directores/Peter_Ramsey.jpg
+Rodney,Rothman,1970-09-15,Estados Unidos,media/directores/Rodney_Rothman.jpg
+Daniel,Scheinert,1987-06-07,Estados Unidos,media/directores/Daniel_Scheinert.jpg
+Martin,Scorsese,1942-11-17,Estados Unidos,media/directores/Martin_Scorsese.jpg
+Ridley,Scott,1937-11-30,Reino Unido,media/directores/Ridley_Scott.jpg
+Makoto,Shinkai,1973-02-09,Japón,media/directores/Makoto_Shinkai.jpg
+Bryan,Singer,1965-09-17,Estados Unidos,media/directores/Bryan_Singer.jpg
+Zack,Snyder,1966-03-01,Estados Unidos,media/directores/Zack_Snyder.jpg
+Steven,Spielberg,1946-12-18,Estados Unidos,media/directores/Steven_Spielberg.jpg
+Andrew,Stanton,1965-12-03,Estados Unidos,media/directores/Andrew_Stanton.jpg
+Damián,Szifron,1975-07-09,Argentina,media/directores/Damian_Szifron.jpg
+Quentin,Tarantino,1963-03-27,Estados Unidos,media/directores/Quentin_Tarantino.jpg
+Éric,Toledano,1971-07-03,Francia,media/directores/Eric_Toledano.jpg
+Lee,Unkrich,1967-08-08,Estados Unidos,media/directores/Lee_Unkrich.jpg
+Denis,Villeneuve,1967-10-03,Canadá,media/directores/Denis_Villeneuve.jpg
+Lana,Wachowski,1965-06-21,Estados Unidos,media/directores/Lana_Wachowski.jpg
+Lilly,Wachowski,1967-12-29,Estados Unidos,media/directores/Lilly_Wachowski.jpg
+Peter,Weir,1944-08-21,Australia,media/directores/Peter_Weir.jpg
+Orson,Welles,1915-05-06,Estados Unidos,media/directores/Orson_Welles.jpg
+Nicolas,Winding Refn,1970-09-29,Dinamarca,media/directores/Nicolas_Winding.jpg
+Robert,Zemeckis,1952-05-14,Estados Unidos,media/directores/Robert_Zemeckis.jpg
+Guillermo,del Toro,1964-10-09,México,media/directores/Guillermo_Del_Toro.jpg

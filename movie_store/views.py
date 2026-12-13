@@ -115,15 +115,19 @@ def detalle_pelicula(request, id_pelicula: int):
 
 def lista_generos(request):
     generos = Genero.objects.all()
-    nombre_genero = request.GET.get("genero")
+    nombre_genero = request.GET.getlist("genero")
     context = {
-        "generos" : generos
+        "generos" : generos, "generos_seleccionados": nombre_genero,
     }
     if nombre_genero:
-        genero_seleccionado = generos.filter(genero=nombre_genero).first()
-        if genero_seleccionado:
-            context["genero_seleccionado"] = genero_seleccionado
-            context["peliculas"] = genero_seleccionado.pelicula_set.all()
+        peliculasEncontradas = []
+        for genero in nombre_genero:
+            genero_obj = generos.filter(genero=genero).first()
+            if genero_obj:
+                for pelicula in genero_obj.pelicula_set.all():
+                    if pelicula not in peliculasEncontradas:
+                        peliculasEncontradas.append(pelicula)
+        context["peliculas"] = peliculasEncontradas
     return render(request, 'generos.html', context)
 
 

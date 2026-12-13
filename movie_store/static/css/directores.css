@@ -66,6 +66,10 @@
     cursor: pointer;
 }
 
+.director-foto img {
+    object-fit: cover;
+}
+
 .director-card:hover{
     transform: translateY(-8px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
