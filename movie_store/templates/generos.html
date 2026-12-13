@@ -2,42 +2,56 @@
 {% load static %}
 
 {% block extra_head %}
-    <link rel="stylesheet" type="text/css" href="{% static 'css/generos.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/generos.css' %}?v=3">
 {% endblock %}
 
 {% block main_content %}
     <h1>Géneros</h1>
-
-    <nav>
-	    <a href="?" id>Todos</a> <br>
-        {% for genero in generos %}
-            <a href="?genero={{ genero.genero|urlencode }}">{{ genero.genero }}</a>
-        {% endfor %}
-    </nav>
-
-    {% if genero_seleccionado %}
-    <section>
-    <h2> Categoria: {{ genero_seleccionado }} </h2>
-        <ul>
-            {% for pelicula in peliculas %}
-            <li>{{ pelicula.nombre }}</li>
-                {% empty %}
-            <li> No hay peliculas en esta categoria. </li>
+    <form method="get" action="" class="filtro-generos">
+        <a href="?">Todos</a>
+        <div class="opciones-generos">
+            {% for genero in generos %}
+                <label>
+                    <input type="checkbox" name="genero" value="{{ genero.genero }}"
+                            {% if genero.genero in generos_seleccionados %}checked{% endif %}>
+                    {{ genero.genero }}
+                </label>
             {% endfor %}
-        </ul>
-    </section>
-    {% else %}
-        {% for genero in generos %}
+        </div>
+        <button type="submit">Filtrar</button>
+    </form>
+
+    {% if generos_seleccionados %}
         <section>
-            <h2>{{ genero.genero }}</h2>
+            <h2>Categorías: {{ generos_seleccionados|join:", " }}</h2>
             <ul>
-                {% for pelicula in genero.pelicula_set.all %}
-                <li>{{ pelicula.nombre }}</li>
-                    {% empty %}
-                <li>Sin peliculas registradas en este genero.</li>
+                {% for pelicula in peliculas %}
+                    <li>
+                        <a href="{% url 'detalle_pelicula' pelicula.id %}">
+                            {{ pelicula.nombre }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li>No hay películas que coincidan con estos géneros.</li>
                 {% endfor %}
             </ul>
         </section>
+    {% else %}
+        {% for genero in generos %}
+            <section>
+                <h2>{{ genero.genero }}</h2>
+                <ul>
+                    {% for pelicula in genero.pelicula_set.all %}
+                        <li>
+                            <a href="{% url 'detalle_pelicula' pelicula.id %}">
+                                {{ pelicula.nombre }}
+                            </a>
+                        </li>
+                    {% empty %}
+                        <li>Sin películas registradas en este género.</li>
+                    {% endfor %}
+                </ul>
+            </section>
         {% endfor %}
     {% endif %}
 {% endblock %}
