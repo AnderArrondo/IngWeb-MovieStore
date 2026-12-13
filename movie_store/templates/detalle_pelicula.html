@@ -7,7 +7,7 @@
 
 {% block main_content %}
     <section class="detalle_pelicula">
-        <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.nombre }}">
+        <img src="{% static 'media/poster_default.svg' %}" data-poster="{{ pelicula.poster }}" alt="Póster de {{ pelicula.nombre }}">
 
         <div class="informacion_pelicula">
             <h2>{{ pelicula.nombre }}</h2>
@@ -40,4 +40,6 @@
             <p><a href="{% url 'peliculas' %}">Volver a películas</a></p>
         </div>
     </section>
+
+<script src="{% static 'js/img_placeholder.js' %}"></script>
 {% endblock %}

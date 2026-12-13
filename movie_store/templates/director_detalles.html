@@ -14,7 +14,7 @@
 
             <div class="director-foto">
                 {% if director.foto %}
-                    <img src="{% static director.foto %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
+                    <img src="{% static 'media/default-avatar.png' %}" data-poster="{% static director.foto %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
                 {% else %}
                     <img src="{% static 'media/default-avatar.png' %}" alt="Foto de {{ director.nombre }} {{ director.apellido }}">
                 {% endif %}
@@ -57,4 +57,5 @@
 
     </section>
 
+<script src="{% static 'js/img_placeholder.js' %}"></script>
 {% endblock %}

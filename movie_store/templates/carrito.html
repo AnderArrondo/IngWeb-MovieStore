@@ -31,7 +31,7 @@
             <li class="item_carrito">
                 {% if pelicula.poster %}
                     <a href="{% url 'detalle_pelicula' pelicula.movie_id %}">
-                        <img src="{{ pelicula.poster }}" alt="Póster de {{ pelicula.title }}">
+                        <img src="{% static 'media/poster_default.svg' %}" data-poster="{{ pelicula.poster }}" alt="Póster de {{ pelicula.title }}">
                     </a>
                 {% endif %}
 
@@ -65,7 +65,7 @@
                 {% for pelicula in recomendaciones %}
                     <li class="item_recomendacion">
                         <a href="{% url 'detalle_pelicula' pelicula.movie_id %}">
-                            <img src="{{ pelicula.poster }}" alt="P�ster de {{ pelicula.title }}">
+                            <img src="{% static 'media/poster_default.svg' %}" data-poster="{{ pelicula.poster }}" alt="P�ster de {{ pelicula.title }}">
                             <h3>{{ pelicula.title }}</h3>
                         </a>
                     </li>
@@ -91,6 +91,9 @@
         const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
 
         document.getElementById("proceder-compra").addEventListener("click", async function () {
+            if (!confirm("¿Seguro que quieres comprar?")) {
+                return;
+            }
             try {
                 await fetch("{% url 'comprar' %}", {
                     method: "POST",
@@ -110,5 +113,7 @@
     <p>Tu carrito está vacío.</p>
 
 {% endif %}
+
+<script src="{% static 'js/img_placeholder.js' %}"></script>
 
 {% endblock %}
